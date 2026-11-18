@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Login — Smart Complaint System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128274;</span>
+      <span class="brand-text">
+        <strong>Smart Complaint System</strong>
+        <span>College portal</span>
+      </span>
+    </a>
+    <span class="confidential-strip" title="Authorized access only">Confidential</span>
+  </header>
+
+  <div class="app-shell">
+    <main class="main-panel container">
+      <h1 class="page-title">Sign in</h1>
+      <p class="page-sub">Use your registered college email. Sessions are for authorized users only.</p>
+
+      <button type="button" class="btn-secondary" onclick="checkConnection()">Check server connection</button>
+      <p id="connectionStatus"></p>
+
+      <div class="field-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@college.edu" autocomplete="username">
+      </div>
+      <div class="field-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button type="button" class="btn-primary" id="loginBtn" onclick="login()">Sign in securely</button>
+      <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+      <div class="footer-links">
+        New user? <a href="/register.html">Create an account</a>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <strong>Privacy notice:</strong> Complaints and personal data are handled according to college policy.
+      Do not share your password. Report suspicious access to IT administration.
+    </footer>
+  </div>
+
+  <script src="/static/script.js?v=4"></script>
+</body>
+</html>

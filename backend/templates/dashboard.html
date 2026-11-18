@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Smart Complaint System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body onload="initStudentPage()">
+  <header class="app-header">
+    <a href="/dashboard.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128203;</span>
+      <span class="brand-text">
+        <strong>Student desk</strong>
+        <span>Complaints &amp; tracking</span>
+      </span>
+    </a>
+    <span class="confidential-strip">Confidential</span>
+  </header>
+
+  <div class="app-shell">
+    <main class="main-panel">
+      <div class="toolbar">
+        <div>
+          <h1 class="page-title" style="margin-bottom:4px;">Dashboard</h1>
+          <p class="page-sub" style="margin:0;">Submit evidence, track status, and support existing issues to avoid duplicates.</p>
+        </div>
+        <button type="button" class="btn-danger" onclick="logout()">Sign out</button>
+      </div>
+
+      <div class="two-col">
+        <section>
+          <h2 class="section-title">Submit a complaint</h2>
+          <p class="hint-block">Attach a photo or PDF if it helps staff resolve the issue faster.</p>
+          <div class="field-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="Short summary of the issue">
+          </div>
+          <div class="field-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">Loading categories…</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="description">Description</label>
+            <textarea id="description" placeholder="Describe the issue clearly. Include date, location, and any reference numbers if applicable."></textarea>
+          </div>
+          <div class="field-group">
+            <label for="complaintFile">Attachment (optional)</label>
+            <input type="file" id="complaintFile" accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.doc,.docx,image/*">
+          </div>
+          <button type="button" class="btn-primary" onclick="submitComplaint()">Submit complaint</button>
+        </section>
+
+        <section>
+          <h2 class="section-title">My complaints</h2>
+          <div id="complaintList"></div>
+        </section>
+      </div>
+
+      <section class="campus-section">
+        <h2 class="section-title">Open campus issues — support instead of duplicating</h2>
+        <p class="hint-block">If another student already reported the same problem, click <strong>Same issue — support</strong> so admin sees combined weight.</p>
+        <div id="campusComplaintList" class="campus-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Your submissions are visible to authorized college staff only. Avoid sharing passwords; attachments are stored securely on the college server.
+    </footer>
+  </div>
+
+  <script src="/static/script.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Smart Complaint System</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body onload="initAdminPage()">
+  <header class="app-header">
+    <a href="/admin.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128737;</span>
+      <span class="brand-text">
+        <strong>Admin console</strong>
+        <span>Analytics &amp; oversight</span>
+      </span>
+    </a>
+    <span class="confidential-strip">Staff only</span>
+  </header>
+
+  <div class="app-shell">
+    <main class="main-panel">
+      <div class="toolbar">
+        <div>
+          <h1 class="page-title" style="margin-bottom:4px;">Operations</h1>
+          <p class="page-sub" style="margin:0;">Search, resolve, and monitor trends. Students are emailed when a case moves to Resolved/Closed (if mail is configured).</p>
+        </div>
+        <button type="button" class="btn-danger" onclick="logout()">Sign out</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total complaints</span>
+          <span class="stat-value" id="statTotal">—</span>
+        </div>
+        <div class="stat-card stat-resolved">
+          <span class="stat-label">Resolved / closed</span>
+          <span class="stat-value" id="statResolved">—</span>
+        </div>
+        <div class="stat-card stat-pending">
+          <span class="stat-label">Pending / in progress</span>
+          <span class="stat-value" id="statPending">—</span>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-box">
+          <canvas id="chartStatus" height="220"></canvas>
+        </div>
+        <div class="chart-box">
+          <canvas id="chartCategory" height="220"></canvas>
+        </div>
+      </div>
+
+      <h2 class="section-title">Search &amp; filters</h2>
+      <div class="filter-bar">
+        <div class="field-group filter-field">
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field-group filter-field">
+          <label for="filterStudent">Student name contains</label>
+          <input type="text" id="filterStudent" placeholder="Name">
+        </div>
+        <div class="field-group filter-field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option value="Submitted">Submitted</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="field-group filter-field">
+          <label for="filterPriority">Priority</label>
+          <select id="filterPriority">
+            <option value="">All</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="btn-primary" onclick="loadAllComplaints()">Apply filters</button>
+          <button type="button" class="btn-secondary" onclick="clearAdminFilters()">Clear</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Complaint list</h2>
+      <div id="allComplaintList"></div>
+    </main>
+
+    <footer class="app-footer">
+      <strong>Confidential:</strong> Configure SMTP via environment variables (<code>MAIL_SERVER</code>, <code>MAIL_USERNAME</code>, …) to enable resolution emails.
+    </footer>
+  </div>
+
+  <script src="/static/script.js?v=3"></script>
+</body>
+</html>
