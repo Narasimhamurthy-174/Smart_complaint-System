@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620">
+  <rect width="980" height="620" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a5f">Figure 5.4: UML Sequence Diagram — Complaint Resolution, Email &amp; Feedback</text>
+
+  <defs>
+    <marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+    </marker>
+    <marker id="seqRet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Lifelines -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">
+    <rect x="30" y="48" width="110" height="34" rx="5" fill="#1e3a5f"/>
+    <text x="85" y="70" text-anchor="middle">Admin</text>
+    <line x1="85" y1="82" x2="85" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+
+    <rect x="190" y="48" width="125" height="34" rx="5" fill="#2e6da4"/>
+    <text x="252" y="70" text-anchor="middle">UI (script.js)</text>
+    <line x1="252" y1="82" x2="252" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+
+    <rect x="365" y="48" width="130" height="34" rx="5" fill="#2e6da4"/>
+    <text x="430" y="70" text-anchor="middle">Flask (app.py)</text>
+    <line x1="430" y1="82" x2="430" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+
+    <rect x="545" y="48" width="120" height="34" rx="5" fill="#0f766e"/>
+    <text x="605" y="70" text-anchor="middle">MySQL DB</text>
+    <line x1="605" y1="82" x2="605" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+
+    <rect x="705" y="48" width="115" height="34" rx="5" fill="#b45309"/>
+    <text x="762" y="70" text-anchor="middle">SMTP Server</text>
+    <line x1="762" y1="82" x2="762" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+
+    <rect x="850" y="48" width="105" height="34" rx="5" fill="#1e3a5f"/>
+    <text x="902" y="70" text-anchor="middle">Student</text>
+    <line x1="902" y1="82" x2="902" y2="590" stroke="#94a3b8" stroke-dasharray="5,4"/>
+  </g>
+
+  <!-- Normal Flow Messages -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#0f172a">
+    <line x1="85" y1="112" x2="250" y2="112" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="167" y="106" text-anchor="middle">Select "Resolved" &amp; Update</text>
+
+    <line x1="252" y1="142" x2="428" y2="142" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="340" y="136" text-anchor="middle">PUT /api/complaints/{id}/status</text>
+
+    <line x1="430" y1="172" x2="603" y2="172" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="517" y="166" text-anchor="middle">Verify Admin Session &amp; SELECT old_status</text>
+
+    <line x1="430" y1="204" x2="603" y2="204" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="517" y="198" text-anchor="middle">UPDATE complaints + INSERT status_history</text>
+
+    <!-- Alt block 1: SMTP -->
+    <rect x="350" y="220" width="465" height="115" fill="none" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="350" y="220" width="48" height="20" fill="#b45309"/>
+    <text x="374" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">alt</text>
+    <text x="485" y="234" font-size="10.5" font-weight="700" fill="#78350f">[MAIL_SERVER configured]</text>
+
+    <line x1="430" y1="258" x2="760" y2="258" stroke="#b45309" stroke-width="1.5" marker-end="url(#seq)"/>
+    <text x="595" y="252" text-anchor="middle">SMTP TLS sendmail (Resolution Notice)</text>
+
+    <line x1="350" y1="278" x2="815" y2="278" stroke="#b45309" stroke-dasharray="4,3"/>
+    <text x="485" y="295" font-size="10.5" font-weight="700" fill="#78350f">[else: SMTP unconfigured / error]</text>
+    <text x="540" y="316" font-size="10.5" fill="#475569">Log warning &amp; skip email (non-blocking)</text>
+
+    <line x1="428" y1="358" x2="254" y2="358" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#seqRet)"/>
+    <text x="340" y="352" text-anchor="middle">200 OK {"Status updated"}</text>
+
+    <!-- Student Feedback Flow -->
+    <line x1="902" y1="395" x2="254" y2="395" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="580" y="389" text-anchor="middle">Submit Rating (1–5) &amp; Comments</text>
+
+    <line x1="252" y1="425" x2="428" y2="425" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#seq)"/>
+    <text x="340" y="419" text-anchor="middle">POST /api/complaints/{id}/feedback</text>
+
+    <!-- Alt block 2: Feedback validation -->
+    <rect x="215" y="440" width="445" height="130" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="215" y="440" width="48" height="20" fill="#1e3a5f"/>
+    <text x="239" y="454" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">alt</text>
+    <text x="375" y="454" font-size="10.5" font-weight="700" fill="#1e3a5f">[Status is Resolved/Closed &amp; first rating]</text>
+
+    <line x1="430" y1="480" x2="603" y2="480" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#seq)"/>
+    <text x="517" y="474" text-anchor="middle">INSERT INTO feedback</text>
+
+    <line x1="428" y1="504" x2="254" y2="504" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#seqRet)"/>
+    <text x="340" y="498" text-anchor="middle">201 Created</text>
+
+    <line x1="215" y1="520" x2="660" y2="520" stroke="#1e3a5f" stroke-dasharray="4,3"/>
+    <text x="375" y="536" font-size="10.5" font-weight="700" fill="#b91c1c">[else: Not resolved (400) or duplicate (409)]</text>
+    <line x1="428" y1="556" x2="254" y2="556" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#seqRet)"/>
+    <text x="340" y="551" text-anchor="middle" fill="#b91c1c">400 / 409 Error JSON</text>
+  </g>
+</svg>

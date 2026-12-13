@@ -37,10 +37,20 @@
       </div>
       <div class="field-group">
         <label for="regRole">Role</label>
-        <select id="regRole">
+        <select id="regRole" onchange="toggleAdminCodeField()">
           <option value="student">Student</option>
           <option value="admin">Admin</option>
         </select>
+      </div>
+      <div class="field-group" id="adminCodeGroup" style="display:none;">
+        <label for="regAdminCode">Admin Invite Code</label>
+        <input type="password" id="regAdminCode" placeholder="Issued by authorized staff" autocomplete="off">
+      </div>
+      <div class="field-group consent-group">
+        <label class="consent-label" for="regConsent">
+          <input type="checkbox" id="regConsent">
+          <span>I consent to the collection and processing of my name, college email, and complaint submissions for campus issue resolution.</span>
+        </label>
       </div>
       <button type="button" class="btn-primary" onclick="register()">Register</button>
 
@@ -54,6 +64,6 @@
     </footer>
   </div>
 
-  <script src="/static/script.js?v=3"></script>
+  <script src="/static/script.js?v=5"></script>
 </body>
 </html>

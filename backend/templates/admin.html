@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="/static/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 </head>
+
 <body onload="initAdminPage()">
   <header class="app-header">
     <a href="/admin.html" class="brand">
@@ -24,7 +26,8 @@
       <div class="toolbar">
         <div>
           <h1 class="page-title" style="margin-bottom:4px;">Operations</h1>
-          <p class="page-sub" style="margin:0;">Search, resolve, and monitor trends. Students are emailed when a case moves to Resolved/Closed (if mail is configured).</p>
+          <p class="page-sub" style="margin:0;">Search, resolve, and monitor trends. Students are emailed when a case
+            moves to Resolved/Closed (if mail is configured).</p>
         </div>
         <button type="button" class="btn-danger" onclick="logout()">Sign out</button>
       </div>
@@ -96,10 +99,12 @@
     </main>
 
     <footer class="app-footer">
-      <strong>Confidential:</strong> Configure SMTP via environment variables (<code>MAIL_SERVER</code>, <code>MAIL_USERNAME</code>, …) to enable resolution emails.
+      <strong>Confidential:</strong> Configure SMTP via environment variables (<code>MAIL_SERVER</code>,
+      <code>MAIL_USERNAME</code>, …) to enable resolution emails.
     </footer>
   </div>
 
-  <script src="/static/script.js?v=3"></script>
+  <script src="/static/script.js?v=5"></script>
 </body>
+
 </html>

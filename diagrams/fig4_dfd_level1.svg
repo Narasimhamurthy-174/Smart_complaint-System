@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620">
+  <rect width="980" height="620" fill="#ffffff"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a5f">Figure 5.2: Data Flow Diagram — Level 1</text>
+
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+
+  <!-- External Entities -->
+  <rect x="25" y="120" width="115" height="65" fill="#eef4fb" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="82" y="157" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a5f">STUDENT</text>
+
+  <rect x="25" y="370" width="115" height="65" fill="#eef4fb" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="82" y="407" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a5f">ADMIN</text>
+
+  <rect x="825" y="425" width="130" height="55" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="890" y="457" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">SMTP Server</text>
+
+  <!-- Processes -->
+  <circle cx="305" cy="105" r="54" fill="#2e6da4" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="305" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1.0</text>
+  <text x="305" y="113" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Auth &amp; Access</text>
+  <text x="305" y="129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Control</text>
+
+  <circle cx="305" cy="250" r="54" fill="#2e6da4" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="305" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2.0</text>
+  <text x="305" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Complaint Intake</text>
+  <text x="305" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">&amp; Support Vote</text>
+
+  <circle cx="305" cy="402" r="54" fill="#2e6da4" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="305" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3.0</text>
+  <text x="305" y="407" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Admin Triage,</text>
+  <text x="305" y="423" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Assign &amp; Status</text>
+
+  <circle cx="380" cy="542" r="52" fill="#2e6da4" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="380" y="531" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4.0</text>
+  <text x="380" y="548" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Feedback &amp;</text>
+  <text x="380" y="564" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Analytics</text>
+
+  <!-- Data Stores -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">
+    <line x1="575" y1="68" x2="790" y2="68" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="98" x2="790" y2="98" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="68" x2="575" y2="98" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="88">D1  users</text>
+
+    <line x1="575" y1="122" x2="790" y2="122" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="152" x2="790" y2="152" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="122" x2="575" y2="152" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="142">D2  categories | D3  staff</text>
+
+    <line x1="575" y1="176" x2="790" y2="176" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="206" x2="790" y2="206" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="176" x2="575" y2="206" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="196">D4  complaints</text>
+
+    <line x1="575" y1="232" x2="790" y2="232" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="262" x2="790" y2="262" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="232" x2="575" y2="262" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="252">D5  complaint_support</text>
+
+    <line x1="575" y1="288" x2="790" y2="288" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="318" x2="790" y2="318" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="288" x2="575" y2="318" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="308">D6  uploads/ (Files)</text>
+
+    <line x1="575" y1="344" x2="790" y2="344" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="374" x2="790" y2="374" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="344" x2="575" y2="374" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="364">D7  staff_assignments</text>
+
+    <line x1="575" y1="400" x2="790" y2="400" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="430" x2="790" y2="430" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="400" x2="575" y2="430" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="420">D8  complaint_status_history</text>
+
+    <line x1="575" y1="527" x2="790" y2="527" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="557" x2="790" y2="557" stroke="#334155" stroke-width="2"/>
+    <line x1="575" y1="527" x2="575" y2="557" stroke="#334155" stroke-width="2"/>
+    <text x="587" y="547">D9  feedback</text>
+  </g>
+
+  <!-- Flows -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1e293b">
+    <!-- Student <-> 1.0 -->
+    <line x1="140" y1="138" x2="251" y2="105" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <text x="182" y="106" text-anchor="middle">Credentials / Consent</text>
+
+    <!-- Student <-> 2.0 -->
+    <line x1="140" y1="168" x2="253" y2="236" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <text x="206" y="190" text-anchor="middle">Complaint / File / Vote</text>
+
+    <!-- Student -> 4.0 -->
+    <path d="M 82 185 L 82 558 L 326 552" fill="none" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="200" y="575" text-anchor="middle">Rating &amp; Comments (after Resolved/Closed)</text>
+
+    <!-- Admin <-> 1.0 & 3.0 & 4.0 -->
+    <path d="M 110 370 L 200 130 L 250 116" fill="none" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr1)"/>
+    <line x1="140" y1="392" x2="249" y2="392" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <text x="194" y="382" text-anchor="middle">Filters, Assign</text>
+    <line x1="249" y1="414" x2="140" y2="414" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <text x="194" y="431" text-anchor="middle">Queue &amp; History</text>
+
+    <path d="M 120 435 L 120 532 L 327 532" fill="none" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="220" y="523" text-anchor="middle">Analytics Request / Charts</text>
+
+    <!-- Processes to Data Stores -->
+    <line x1="359" y1="95" x2="573" y2="82" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="466" y="76" text-anchor="middle">User Record / Auth</text>
+
+    <line x1="356" y1="230" x2="573" y2="140" stroke="#334155" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="359" y1="244" x2="573" y2="192" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="466" y="206" text-anchor="middle">Insert / Query Complaint</text>
+
+    <line x1="359" y1="256" x2="573" y2="248" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <line x1="357" y1="270" x2="573" y2="303" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="466" y="299" text-anchor="middle">Save Attachment</text>
+
+    <line x1="354" y1="382" x2="573" y2="198" stroke="#334155" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="359" y1="398" x2="573" y2="360" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <line x1="359" y1="410" x2="573" y2="416" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="466" y="428" text-anchor="middle">Audit Status Change</text>
+
+    <!-- 3.0 -> SMTP cleanly below D8 -->
+    <path d="M 350 434 L 440 460 L 822 460" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr1)"/>
+    <text x="650" y="476" text-anchor="middle" fill="#78350f">Email on Resolved/Closed</text>
+
+    <!-- 4.0 <-> D9 -->
+    <line x1="432" y1="542" x2="573" y2="542" stroke="#334155" stroke-width="1.5" marker-end="url(#arr1)"/>
+    <text x="502" y="534" text-anchor="middle">Rating Record</text>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a5f">Figure 5.5: 3-Tier System Architecture &amp; Deployment Diagram</text>
+
+  <defs>
+    <marker id="arch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+
+  <!-- Tier 1: Presentation -->
+  <rect x="35" y="65" width="265" height="335" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="35" y="65" width="265" height="34" rx="10" fill="#2563eb"/>
+  <text x="167" y="87" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1. Presentation Tier (Browser)</text>
+  <rect x="55" y="118" width="225" height="62" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="167" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">HTML5 Templates</text>
+  <text x="167" y="162" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">index, register, dashboard, admin</text>
+
+  <rect x="55" y="198" width="225" height="72" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="167" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">CSS3 &amp; Vanilla JS</text>
+  <text x="167" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">style.css &amp; script.js</text>
+  <text x="167" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Fetch API + Session Cookies</text>
+
+  <rect x="55" y="288" width="225" height="58" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="167" y="312" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Chart.js 4.4.1 (CDN)</text>
+  <text x="167" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Status &amp; Category Charts</text>
+
+  <!-- Tier 2: Application -->
+  <rect x="348" y="65" width="265" height="335" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="348" y="65" width="265" height="34" rx="10" fill="#16a34a"/>
+  <text x="480" y="87" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2. Application Tier (Flask 3.0)</text>
+
+  <rect x="368" y="118" width="225" height="76" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="480" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532d">app.py (REST API &amp; Views)</text>
+  <text x="480" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Auth, Complaints, Support,</text>
+  <text x="480" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Assign, Status, Feedback, Analytics</text>
+
+  <rect x="368" y="210" width="225" height="76" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="480" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532d">Security &amp; Config</text>
+  <text x="480" y="252" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Werkzeug PBKDF2-SHA256, Session</text>
+  <text x="480" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Cookies, Admin Invite Gate, Env Vars</text>
+
+  <rect x="368" y="302" width="225" height="74" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="480" y="326" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#14532d">db_setup.py &amp; Mailer</text>
+  <text x="480" y="344" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Idempotent 8-Table Schema +</text>
+  <text x="480" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">smtplib TLS Notifier</text>
+
+  <!-- Tier 3: Data & External -->
+  <rect x="660" y="65" width="265" height="335" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <rect x="660" y="65" width="265" height="34" rx="10" fill="#d97706"/>
+  <text x="792" y="87" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3. Data &amp; External Services</text>
+
+  <rect x="680" y="118" width="225" height="92" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="792" y="142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">MySQL Server (3NF)</text>
+  <text x="792" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">users, categories, staff, complaints,</text>
+  <text x="792" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">staff_assignments, complaint_support,</text>
+  <text x="792" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">complaint_status_history, feedback</text>
+
+  <rect x="680" y="226" width="225" height="66" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="792" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">Local File Storage</text>
+  <text x="792" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">backend/uploads/ (UUID files)</text>
+
+  <rect x="680" y="308" width="225" height="68" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="792" y="332" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">External Services</text>
+  <text x="792" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">SMTP Server (TLS) + jsDelivr CDN</text>
+
+  <!-- Connections -->
+  <line x1="300" y1="220" x2="346" y2="220" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arch)"/>
+  <line x1="346" y1="245" x2="300" y2="245" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arch)"/>
+  <text x="323" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b">HTTP/JSON</text>
+
+  <line x1="613" y1="164" x2="658" y2="164" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arch)"/>
+  <text x="635" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e293b">SQL</text>
+  <line x1="613" y1="260" x2="658" y2="260" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arch)"/>
+  <line x1="613" y1="342" x2="658" y2="342" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arch)"/>
+
+  <!-- Footer Deployment / Bottleneck Note -->
+  <rect x="35" y="422" width="890" height="72" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="52" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a5f">Deployment &amp; Scalability Notes:</text>
+  <text x="52" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">• Hosting: Local/Campus server (Flask on port 5000 behind Gunicorn/Waitress + Nginx in production, MySQL on port 3306).</text>
+  <text x="52" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">• Bottlenecks: Local disk uploads/ (single-node), synchronous smtplib calls on status update, and correlated subqueries under heavy load.</text>
+</svg>

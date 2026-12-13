@@ -58,9 +58,25 @@ function getUser() {
   }
 }
 
-function logout() {
+async function logout() {
+  try {
+    await fetch(`${API_URL}/logout`, {
+      method: "POST",
+      credentials: "same-origin",
+    });
+  } catch (_) {
+    // Ignore network error during logout cleanup
+  }
   localStorage.removeItem("user");
   window.location.href = "/";
+}
+
+function toggleAdminCodeField() {
+  const role = document.getElementById("regRole")?.value;
+  const group = document.getElementById("adminCodeGroup");
+  if (group) {
+    group.style.display = role === "admin" ? "block" : "none";
+  }
 }
 
 async function register() {
@@ -68,9 +84,19 @@ async function register() {
   const email = document.getElementById("regEmail")?.value.trim();
   const password = document.getElementById("regPassword")?.value;
   const role = document.getElementById("regRole")?.value;
+  const admin_code = document.getElementById("regAdminCode")?.value.trim() || "";
+  const consent = Boolean(document.getElementById("regConsent")?.checked);
 
   if (!name || !email || !password) {
     alert("Please fill all registration fields.");
+    return;
+  }
+  if (!consent) {
+    alert("Please accept the privacy consent checkbox to register.");
+    return;
+  }
+  if (role === "admin" && !admin_code) {
+    alert("Please enter the admin invite code.");
     return;
   }
 
@@ -78,7 +104,8 @@ async function register() {
     const res = await fetch(`${API_URL}/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, role }),
+      credentials: "same-origin",
+      body: JSON.stringify({ name, email, password, role, admin_code, consent }),
     });
     const data = await parseApiResponse(res);
     alert(data.message || "Registration response received.");
@@ -249,8 +276,13 @@ function priorityBadge(p) {
 }
 
 async function fetchJson(url, options) {
-  const res = await fetch(url, options);
+  const res = await fetch(url, { credentials: "same-origin", ...options });
   const data = await parseApiResponse(res);
+  if (res.status === 401) {
+    localStorage.removeItem("user");
+    window.location.href = "/";
+    throw new Error("Session expired. Please sign in again.");
+  }
   if (!res.ok) {
     throw new Error(data.message || `Request failed (${res.status})`);
   }
@@ -288,7 +320,7 @@ async function loadStudentComplaints() {
       (c.status === "Resolved" || c.status === "Closed") && !c.feedback_rating;
     const feedbackBlock = canFeedback
       ? `<div class="feedback-box">
-           <label>Rate resolution (1–5)</label>
+           <label for="rating-${c.id}">Rate resolution (1–5)</label>
            <select id="rating-${c.id}">
              <option value="5">5 — Excellent</option>
              <option value="4">4 — Good</option>

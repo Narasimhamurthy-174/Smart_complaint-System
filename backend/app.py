@@ -2,8 +2,9 @@ import os
 import smtplib
 import uuid
 from email.mime.text import MIMEText
+from functools import wraps
 
-from flask import Flask, request, jsonify, render_template, send_from_directory
+from flask import Flask, request, jsonify, render_template, send_from_directory, session
 from flask_cors import CORS
 from flask_mysqldb import MySQL
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -22,7 +23,7 @@ app = Flask(__name__)
 app.config.from_object(Config)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
-CORS(app)
+CORS(app, supports_credentials=True)
 mysql = MySQL(app)
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -41,6 +42,28 @@ def _ensure_database_schema():
 
 def _hash_password(plain: str) -> str:
     return generate_password_hash(plain, method="pbkdf2:sha256", salt_length=24)
+
+
+def login_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not session.get("user_id"):
+            return jsonify({"message": "Authentication required"}), 401
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+
+def admin_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not session.get("user_id"):
+            return jsonify({"message": "Authentication required"}), 401
+        if session.get("role") != "admin":
+            return jsonify({"message": "Admin access required"}), 403
+        return fn(*args, **kwargs)
+
+    return wrapper
 
 
 def allowed_file(filename: str) -> bool:
@@ -108,10 +131,21 @@ def admin_page():
 
 
 @app.route("/uploads/<path:filename>", methods=["GET"])
+@login_required
 def serve_upload(filename):
     safe = secure_filename(filename)
     if not safe or safe != filename:
         return jsonify({"message": "Invalid filename"}), 400
+    if session.get("role") != "admin":
+        cur = mysql.connection.cursor()
+        cur.execute(
+            "SELECT student_id FROM complaints WHERE attachment_path=%s LIMIT 1",
+            (safe,),
+        )
+        row = cur.fetchone()
+        cur.close()
+        if not row or row[0] != session.get("user_id"):
+            return jsonify({"message": "Forbidden"}), 403
     return send_from_directory(UPLOAD_FOLDER, safe)
 
 
@@ -134,13 +168,25 @@ def get_user_by_email(email):
 @app.route("/api/register", methods=["POST"])
 def register():
     data = request.get_json(silent=True) or {}
-    name = data.get("name")
-    email = data.get("email")
-    password = data.get("password")
-    role = data.get("role", "student")
+    name = (data.get("name") or "").strip()
+    email = (data.get("email") or "").strip()
+    password = data.get("password") or ""
+    role = (data.get("role") or "student").strip().lower()
+    consent = bool(data.get("consent"))
 
     if not name or not email or not password:
         return jsonify({"message": "All fields are required"}), 400
+    if not consent:
+        return jsonify({"message": "Privacy consent is required to register"}), 400
+    if role not in {"student", "admin"}:
+        return jsonify({"message": "Invalid role"}), 400
+    if role == "admin":
+        configured_code = app.config.get("ADMIN_INVITE_CODE") or ""
+        provided_code = (data.get("admin_code") or "").strip()
+        if not configured_code or provided_code != configured_code:
+            return jsonify(
+                {"message": "Admin registration requires a valid invite code"}
+            ), 403
     if get_user_by_email(email):
         return jsonify({"message": "Email already registered"}), 409
 
@@ -157,8 +203,8 @@ def register():
 @app.route("/api/login", methods=["POST"])
 def login():
     data = request.get_json(silent=True) or {}
-    email = data.get("email")
-    password = data.get("password")
+    email = (data.get("email") or "").strip()
+    password = data.get("password") or ""
 
     user = get_user_by_email(email)
     if not user:
@@ -168,10 +214,35 @@ def login():
     if not check_password_hash(hashed_password, password):
         return jsonify({"message": "Invalid email or password"}), 401
 
+    session.clear()
+    session["user_id"] = user_id
+    session["role"] = role
+    session["name"] = name
+    session["email"] = user_email
+
     return jsonify(
         {
             "message": "Login successful",
             "user": {"id": user_id, "name": name, "email": user_email, "role": role},
+        }
+    ), 200
+
+
+@app.route("/api/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return jsonify({"message": "Logged out"}), 200
+
+
+@app.route("/api/me", methods=["GET"])
+@login_required
+def current_user():
+    return jsonify(
+        {
+            "id": session["user_id"],
+            "name": session.get("name"),
+            "email": session.get("email"),
+            "role": session.get("role"),
         }
     ), 200
 
@@ -191,6 +262,7 @@ def list_categories():
 
 
 @app.route("/api/staff", methods=["GET"])
+@admin_required
 def list_staff():
     cur = mysql.connection.cursor()
     cur.execute(
@@ -236,8 +308,10 @@ def _parse_complaint_form():
 
 
 @app.route("/api/complaints", methods=["POST"])
+@login_required
 def create_complaint():
-    student_id, category_id, title, description, priority, upload = _parse_complaint_form()
+    _, category_id, title, description, priority, upload = _parse_complaint_form()
+    student_id = session["user_id"]
 
     if not student_id or not category_id or not title or not description:
         return jsonify({"message": "Title, category, and description are required"}), 400
@@ -314,7 +388,10 @@ def _map_student_complaint(row):
 
 
 @app.route("/api/complaints/student/<int:student_id>", methods=["GET"])
+@login_required
 def get_student_complaints(student_id):
+    if session.get("role") != "admin" and session.get("user_id") != student_id:
+        return jsonify({"message": "Forbidden"}), 403
     cur = mysql.connection.cursor()
     cur.execute(
         _complaint_select_student()
@@ -327,6 +404,7 @@ def get_student_complaints(student_id):
 
 
 @app.route("/api/complaints", methods=["GET"])
+@admin_required
 def get_all_complaints():
     category = (request.args.get("category") or "").strip()
     student_name = (request.args.get("student_name") or "").strip()
@@ -395,10 +473,9 @@ def get_all_complaints():
 
 
 @app.route("/api/complaints/browse", methods=["GET"])
+@login_required
 def browse_complaints():
-    sid = request.args.get("student_id", type=int)
-    if not sid:
-        return jsonify({"message": "student_id query required"}), 400
+    sid = session["user_id"]
 
     cur = mysql.connection.cursor()
     cur.execute(
@@ -443,12 +520,9 @@ def browse_complaints():
 
 
 @app.route("/api/complaints/<int:complaint_id>/support", methods=["POST"])
+@login_required
 def add_support(complaint_id):
-    data = request.get_json(silent=True) or {}
-    try:
-        user_id = int(data.get("user_id"))
-    except (TypeError, ValueError):
-        return jsonify({"message": "user_id required"}), 400
+    user_id = session["user_id"]
 
     cur = mysql.connection.cursor()
     cur.execute("SELECT student_id FROM complaints WHERE id=%s", (complaint_id,))
@@ -478,19 +552,15 @@ def add_support(complaint_id):
 
 
 @app.route("/api/complaints/<int:complaint_id>/status", methods=["PUT"])
+@admin_required
 def update_status(complaint_id):
     data = request.get_json(silent=True) or {}
     status = data.get("status")
-    try:
-        changed_by = int(data.get("changed_by"))
-    except (TypeError, ValueError):
-        changed_by = None
+    changed_by = session["user_id"]
 
     allowed = ["Submitted", "In Progress", "Resolved", "Closed"]
     if status not in allowed:
         return jsonify({"message": "Invalid status"}), 400
-    if not changed_by:
-        return jsonify({"message": "changed_by (admin user id) required"}), 400
 
     cur = mysql.connection.cursor()
     cur.execute(
@@ -531,13 +601,14 @@ def update_status(complaint_id):
 
 
 @app.route("/api/complaints/<int:complaint_id>/assign", methods=["POST"])
+@admin_required
 def assign_staff(complaint_id):
     data = request.get_json(silent=True) or {}
     try:
         staff_id = int(data.get("staff_id"))
-        assigned_by = int(data.get("assigned_by"))
     except (TypeError, ValueError):
-        return jsonify({"message": "staff_id and assigned_by required"}), 400
+        return jsonify({"message": "staff_id required"}), 400
+    assigned_by = session["user_id"]
 
     cur = mysql.connection.cursor()
     cur.execute("SELECT id FROM complaints WHERE id=%s", (complaint_id,))
@@ -571,8 +642,15 @@ def assign_staff(complaint_id):
 
 
 @app.route("/api/complaints/<int:complaint_id>/history", methods=["GET"])
+@login_required
 def complaint_history(complaint_id):
     cur = mysql.connection.cursor()
+    if session.get("role") != "admin":
+        cur.execute("SELECT student_id FROM complaints WHERE id=%s", (complaint_id,))
+        owner = cur.fetchone()
+        if not owner or owner[0] != session.get("user_id"):
+            cur.close()
+            return jsonify({"message": "Forbidden"}), 403
     cur.execute(
         """
         SELECT h.old_status, h.new_status, u.name, h.changed_at
@@ -599,13 +677,14 @@ def complaint_history(complaint_id):
 
 
 @app.route("/api/complaints/<int:complaint_id>/feedback", methods=["POST"])
+@login_required
 def submit_feedback(complaint_id):
     data = request.get_json(silent=True) or {}
+    student_id = session["user_id"]
     try:
-        student_id = int(data.get("student_id"))
         rating = int(data.get("rating"))
     except (TypeError, ValueError):
-        return jsonify({"message": "student_id and rating (1-5) required"}), 400
+        return jsonify({"message": "rating (1-5) required"}), 400
 
     if rating < 1 or rating > 5:
         return jsonify({"message": "Rating must be between 1 and 5"}), 400
@@ -647,6 +726,7 @@ def submit_feedback(complaint_id):
 
 # --------------------------- Analytics ---------------------------
 @app.route("/api/analytics/overview", methods=["GET"])
+@admin_required
 def analytics_overview():
     cur = mysql.connection.cursor()
     cur.execute("SELECT COUNT(*) FROM complaints")
@@ -673,6 +753,7 @@ def analytics_overview():
 
 
 @app.route("/api/analytics/by-category", methods=["GET"])
+@admin_required
 def analytics_by_category():
     cur = mysql.connection.cursor()
     cur.execute(
@@ -693,4 +774,6 @@ def analytics_by_category():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    debug_mode = os.getenv("FLASK_DEBUG", "false").lower() in ("1", "true", "yes")
+    port = int(os.getenv("PORT", "5000"))
+    app.run(debug=debug_mode, port=port)
